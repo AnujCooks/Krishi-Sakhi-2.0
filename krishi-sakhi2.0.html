@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Sakhi | कृषि सखी | കൃഷി സഖി</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* CSS STYLES */
+        :root {
+            --primary-green: #2a9d8f;
+            --secondary-green: #4CAF50;
+            --earthy-brown: #8B4513;
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --bg-light: #fdfdfd;
+            --border-color: #e0e0e0;
+        }
+
+        /* Basic Reset and Typography */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #fff;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .lang-toggle button {
+            background: none;
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.6rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        
+        .lang-toggle button.active {
+            background-color: var(--primary-green);
+            color: #fff;
+            border-color: var(--primary-green);
+        }
+
+        .notifications {
+            font-size: 1.5rem;
+            color: var(--earthy-brown);
+            position: relative;
+        }
+        .notifications .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Market Ticker */
+        .market-ticker {
+            background-color: var(--earthy-brown);
+            color: var(--text-light);
+            padding: 0.5rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .market-ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll-left 20s linear infinite;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Dashboard Welcome Section */
+        .dashboard-welcome {
+            background-color: #e8f5e9;
+            padding: 1.5rem 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .dashboard-welcome h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Card Grid Layout */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 0.75rem;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            background-color: #fff;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .content-section h2 {
+            color: var(--primary-green);
+            border-bottom: 2px solid var(--earthy-brown);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .content-section h3 {
+            color: var(--earthy-brown);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .content-section ul {
+            list-style-position: inside;
+            padding-left: 1rem;
+        }
+        .content-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .content-section th, .content-section td {
+            border: 1px solid var(--border-color);
+            padding: 0.75rem;
+            text-align: left;
+        }
+        .content-section th {
+            background-color: #e8f5e9;
+        }
+        .profile-info p {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+         .profile-info p strong {
+            color: var(--earthy-brown);
+            min-width: 120px;
+            display: inline-block;
+        }
+
+        .action-button {
+            display: inline-block;
+            background-color: var(--secondary-green);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        /* Bilingual Support */
+        .lang-hi, .lang-ml { display: none; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            color: #777;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><span class="lang-en">Krishi Sakhi</span><span class="lang-hi">कृषि सखी</span><span class="lang-ml">കൃഷി സഖി</span></h1>
+        <div class="header-controls">
+            <div class="lang-toggle">
+                <button id="en-btn" class="active">English</button>
+                <button id="hi-btn">हिंदी</button>
+                <button id="ml-btn">മലയാളം</button>
+            </div>
+            <div class="notifications">
+                <i class="fa-solid fa-bell"></i>
+                <span class="badge">2</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="market-ticker">
+        <div class="market-ticker-content">
+            <span class="lang-en">
+                Wheat: ₹2310/quintal ▲ &nbsp;&nbsp;&nbsp; Sugarcane: ₹370/quintal ▼ &nbsp;&nbsp;&nbsp; Mustard: ₹5520/quintal ▲ &nbsp;&nbsp;&nbsp;
+            </span>
+            <span class="lang-hi">
+                गेहूं: ₹2310/क्विंटल ▲ &nbsp;&nbsp;&nbsp; गन्ना: ₹370/क्विंटल ▼ &nbsp;&nbsp;&nbsp; सरसों: ₹5520/क्विंटल ▲ &nbsp;&nbsp;&nbsp;
+            </span>
+            <span class="lang-ml">
+                ഗോതമ്പ്: ₹2310/ക്വിന്റൽ ▲ &nbsp;&nbsp;&nbsp; കരിമ്പ്: ₹370/ക്വിന്റൽ ▼ &nbsp;&nbsp;&nbsp; കടുക്: ₹5520/ക്വിന്റൽ ▲ &nbsp;&nbsp;&nbsp;
+            </span>
+        </div>
+    </div>
+
+    <div class="container">
+        <main>
+            <section class="dashboard-welcome">
+                <h2><span class="lang-en">Welcome, Anuj!</span><span class="lang-hi">नमस्ते, अनुज!</span><span class="lang-ml">സ്വാഗതം, അനുജ്!</span></h2>
+                <p><span class="lang-en">Weather in Muzaffarnagar: 34°C, Clear Skies</span><span class="lang-hi">मुजफ्फरनगर का मौसम: 34°C, साफ़ आसमान</span><span class="lang-ml">മുസാഫർനഗറിലെ കാലാവസ്ഥ: 34°C, തെളിഞ്ഞ ആകാശം</span></p>
+            </section>
+
+            <div class="card-grid">
+                <a href="#pests" class="card">
+                    <i class="fa-solid fa-bug"></i>
+                    <h3><span class="lang-en">Digital Krishi Officer</span><span class="lang-hi">डिजिटल कृषि अधिकारी</span><span class="lang-ml">ഡിജിറ്റൽ ക്രിഷി ഓഫീസർ</span></h3>
+                </a>
+                <a href="#pests" class="card">
+                    <i class="fa-solid fa-bug"></i>
+                    <h3><span class="lang-en">Pest & Disease</span><span class="lang-hi">कीट एवं रोग</span><span class="lang-ml">കീടങ്ങളും രോഗങ്ങളും</span></h3>
+                </a>
+                <a href="#weather" class="card">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    <h3><span class="lang-en">Weather Forecast</span><span class="lang-hi">मौसम पूर्वानुमान</span><span class="lang-ml">കാലാവസ്ഥാ പ്രവചനം</span></h3>
+                </a>
+                <a href="#inputs" class="card">
+                    <i class="fa-solid fa-seedling"></i>
+                    <h3><span class="lang-en">Farm Inputs</span><span class="lang-hi">कृषि इनपुट</span><span class="lang-ml">കാർഷിക ഉപാധികൾ</span></h3>
+                </a>
+                <a href="#subsidies" class="card">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                    <h3><span class="lang-en">Govt. Subsidies</span><span class="lang-hi">सरकारी सब्सिडी</span><span class="lang-ml">സർക്കാർ സബ്സിഡികൾ</span></h3>
+                </a>
+                <a href="#market" class="card">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                    <h3><span class="lang-en">Market Trends</span><span class="lang-hi">बाजार के रुझान</span><span class="lang-ml">വിപണി പ്രവണതകൾ</span></h3>
+                </a>
+                <a href="#farm" class="card">
+                    <i class="fa-solid fa-tractor"></i>
+                    <h3><span class="lang-en">My Farm Profile</span><span class="lang-hi">मेरा फार्म प्रोफाइल</span><span class="lang-ml">എന്റെ ഫാം പ്രൊഫൈൽ</span></h3>
+                </a>
+            </div>
+        </main>
+
+        <section id="pests" class="content-section">
+            <h2><i class="fa-solid fa-bug"></i> <span class="lang-en">Pest & Disease Control</span><span class="lang-hi">कीट एवं रोग नियंत्रण</span><span class="lang-ml">കീടങ്ങളും രോഗങ്ങളും നിയന്ത്രണം</span></h2>
+            <h3><span class="lang-en">Stem Borer in Sugarcane</span><span class="lang-hi">गन्ने में तना छेदक</span><span class="lang-ml">കരിമ്പിലെ തണ്ടുതുരപ്പൻ</span></h3>
+            
+            <h4><span class="lang-en">Symptoms</span><span class="lang-hi">लक्षण</span><span class="lang-ml">രോഗലക്ഷണങ്ങൾ</span></h4>
+            <ul>
+                <li><span class="lang-en">Dryness of the central shoot, which turns brown and can be easily pulled out ("dead heart").</span><span class="lang-hi">केंद्रीय टहनी का सूखना, जो भूरी हो जाती है और आसानी से बाहर निकल आती है ("डेड हार्ट")।</span><span class="lang-ml">നടുവിലുള്ള തണ്ട് ഉണങ്ങി തവിട്ടുനിറമാവുകയും എളുപ്പത്തിൽ ഊരിപ്പോരുകയും ചെയ്യുന്നു ("ഡെഡ് ഹാർട്ട്").</span></li>
+                <li><span class="lang-en">Small holes can be seen on the sugarcane stalks.</span><span class="lang-hi">गन्ने के तनों पर छोटे-छोटे छेद देखे जा सकते हैं।</span><span class="lang-ml">കരിമ്പിൻ തണ്ടുകളിൽ ചെറിയ സുഷിരങ്ങൾ കാണാം.</span></li>
+            </ul>
+
+            <h4><span class="lang-en">Control Methods</span><span class="lang-hi">नियंत्रण के उपाय</span><span class="lang-ml">നിയന്ത്രണ മാർഗ്ഗങ്ങൾ</span></h4>
+            <h5><span class="lang-en">Chemical Control</span><span class="lang-hi">रासायनिक नियंत्रण</span><span class="lang-ml">രാസ നിയന്ത്രണം</span></h5>
+            <table>
+                <thead>
+                    <tr>
+                        <th><span class="lang-en">Chemical</span><span class="lang-hi">रसायन</span><span class="lang-ml">രാസവസ്തു</span></th>
+                        <th><span class="lang-en">Dosage per Acre</span><span class="lang-hi">मात्रा प्रति एकड़</span><span class="lang-ml">ഏക്കറിനുള്ള അളവ്</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Coragen (कोराजन)</td><td>150 ml</td></tr>
+                    <tr><td>Fipronil 5% SC (फिप्रोनिल 5% SC)</td><td>400 ml</td></tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="pests" class="content-section">
+            <h2><i class="fa-solid fa-bug"></i> <span class="lang-en">Pest & Disease Control</span><span class="lang-hi">कीट एवं रोग नियंत्रण</span><span class="lang-ml">കീടങ്ങളും രോഗങ്ങളും നിയന്ത്രണം</span></h2>
+            <h3><span class="lang-en">Stem Borer in Sugarcane</span><span class="lang-hi">गन्ने में तना छेदक</span><span class="lang-ml">കരിമ്പിലെ തണ്ടുതുരപ്പൻ</span></h3>
+            
+            <h4><span class="lang-en">Symptoms</span><span class="lang-hi">लक्षण</span><span class="lang-ml">രോഗലക്ഷണങ്ങൾ</span></h4>
+            <ul>
+                <li><span class="lang-en">Dryness of the central shoot, which turns brown and can be easily pulled out ("dead heart").</span><span class="lang-hi">केंद्रीय टहनी का सूखना, जो भूरी हो जाती है और आसानी से बाहर निकल आती है ("डेड हार्ट")।</span><span class="lang-ml">നടുവിലുള്ള തണ്ട് ഉണങ്ങി തവിട്ടുനിറമാവുകയും എളുപ്പത്തിൽ ഊരിപ്പോരുകയും ചെയ്യുന്നു ("ഡെഡ് ഹാർട്ട്").</span></li>
+                <li><span class="lang-en">Small holes can be seen on the sugarcane stalks.</span><span class="lang-hi">गन्ने के तनों पर छोटे-छोटे छेद देखे जा सकते हैं।</span><span class="lang-ml">കരിമ്പിൻ തണ്ടുകളിൽ ചെറിയ സുഷിരങ്ങൾ കാണാം.</span></li>
+            </ul>
+
+            <h4><span class="lang-en">Control Methods</span><span class="lang-hi">नियंत्रण के उपाय</span><span class="lang-ml">നിയന്ത്രണ മാർഗ്ഗങ്ങൾ</span></h4>
+            <h5><span class="lang-en">Chemical Control</span><span class="lang-hi">रासायनिक नियंत्रण</span><span class="lang-ml">രാസ നിയന്ത്രണം</span></h5>
+            <table>
+                <thead>
+                    <tr>
+                        <th><span class="lang-en">Chemical</span><span class="lang-hi">रसायन</span><span class="lang-ml">രാസവസ്തു</span></th>
+                        <th><span class="lang-en">Dosage per Acre</span><span class="lang-hi">मात्रा प्रति एकड़</span><span class="lang-ml">ഏക്കറിനുള്ള അളവ്</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Coragen (कोराजन)</td><td>150 ml</td></tr>
+                    <tr><td>Fipronil 5% SC (फिप्रोनिल 5% SC)</td><td>400 ml</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="weather" class="content-section">
+            <h2><i class="fa-solid fa-cloud-sun"></i> <span class="lang-en">Weather Forecast</span><span class="lang-hi">मौसम पूर्वानुमान</span><span class="lang-ml">കാലാവസ്ഥാ പ്രവചനം</span></h2>
+            <h3><span class="lang-en">Forecast for Muzaffarnagar</span><span class="lang-hi">मुजफ्फरनगर के लिए पूर्वानुमान</span><span class="lang-ml">മുസാഫർനഗറിലെ പ്രവചനം</span></h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th><span class="lang-en">Day</span><span class="lang-hi">दिन</span><span class="lang-ml">ദിവസം</span></th>
+                        <th><span class="lang-en">Forecast</span><span class="lang-hi">पूर्वानुमान</span><span class="lang-ml">പ്രവചനം</span></th>
+                        <th><span class="lang-en">Temp (Max/Min)</span><span class="lang-hi">तापमान (अधिकतम/न्यूनतम)</span><span class="lang-ml">താപനില (കൂടിയ/കുറഞ്ഞ)</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="lang-en">Today</span><span class="lang-hi">आज</span><span class="lang-ml">ഇന്ന്</span></td>
+                        <td><span class="lang-en">☀️ Clear Skies</span><span class="lang-hi">☀️ साफ़ आसमान</span><span class="lang-ml">☀️ തെളിഞ്ഞ ആകാശം</span></td>
+                        <td>34°C / 25°C</td>
+                    </tr>
+                     <tr>
+                        <td><span class="lang-en">Thursday</span><span class="lang-hi">गुरुवार</span><span class="lang-ml">വ്യാഴം</span></td>
+                        <td><span class="lang-en">🌤️ Partly Cloudy</span><span class="lang-hi">🌤️ आंशिक रूप से बादल</span><span class="lang-ml">🌤️ ഭാഗികമായി മേഘാവൃതം</span></td>
+                        <td>33°C / 25°C</td>
+                    </tr>
+                    <tr>
+                        <td><span class="lang-en">Friday</span><span class="lang-hi">शुक्रवार</span><span class="lang-ml">വെള്ളി</span></td>
+                        <td><span class="lang-en">🌦️ Chance of Rain</span><span class="lang-hi">🌦️ बारिश की संभावना</span><span class="lang-ml">🌦️ മഴയ്ക്ക് സാധ്യത</span></td>
+                        <td>32°C / 24°C</td>
+                    </tr>
+                </tbody>
+            </table>
+             <h3><span class="lang-en">Special Alerts</span><span class="lang-hi">विशेष चेतावनी</span><span class="lang-ml">പ്രത്യേക അറിയിപ്പുകൾ</span></h3>
+             <p><span class="lang-en">No special weather alerts at this time.</span><span class="lang-hi">इस समय मौसम संबंधी कोई विशेष चेतावनी नहीं है।</span><span class="lang-ml">ഈ സമയം പ്രത്യേക കാലാവസ്ഥാ മുന്നറിയിപ്പുകളൊന്നുമില്ല.</span></p>
+        </section>
+
+        <section id="inputs" class="content-section">
+            <h2><i class="fa-solid fa-seedling"></i> <span class="lang-en">Farm Inputs</span><span class="lang-hi">कृषि इनपुट</span><span class="lang-ml">കാർഷിക ഉപാധികൾ</span></h2>
+            <h3><span class="lang-en">Fertilizer Recommendation for Wheat (2 Acres)</span><span class="lang-hi">गेहूं के लिए उर्वरक सिफारिश (2 एकड़)</span><span class="lang-ml">ഗോതമ്പിനുള്ള വളം ശുപാർശ (2 ഏക്കർ)</span></h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th><span class="lang-en">Fertilizer</span><span class="lang-hi">उर्वरक</span><span class="lang-ml">വളം</span></th>
+                        <th><span class="lang-en">Quantity</span><span class="lang-hi">मात्रा</span><span class="lang-ml">അളവ്</span></th>
+                        <th><span class="lang-en">Application Stage</span><span class="lang-hi">आवेदन का चरण</span><span class="lang-ml">പ്രയോഗ ഘട്ടം</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>DAP (डीएपी)</td>
+                        <td>~105 kg</td>
+                        <td><span class="lang-en">Basal (at sowing)</span><span class="lang-hi">बुवाई के समय</span><span class="lang-ml">അടിസ്ഥാനം (വിത്ത് വിതയ്ക്കുമ്പോൾ)</span></td>
+                    </tr>
+                    <tr>
+                        <td>MOP (पोटाश)</td>
+                        <td>~54 kg</td>
+                        <td><span class="lang-en">Basal (at sowing)</span><span class="lang-hi">बुवाई के समय</span><span class="lang-ml">അടിസ്ഥാനം (വിത്ത് വിതയ്ക്കുമ്പോൾ)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Urea (यूरिया)</td>
+                        <td>~170 kg</td>
+                        <td><span class="lang-en">In 2 split doses</span><span class="lang-hi">2 विभाजित खुराकों में</span><span class="lang-ml">2 വിഭജിത അളവുകളായി</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="subsidies" class="content-section">
+            <h2><i class="fa-solid fa-indian-rupee-sign"></i> <span class="lang-en">Government Subsidies</span><span class="lang-hi">सरकारी सब्सिडी</span><span class="lang-ml">സർക്കാർ സബ്സിഡികൾ</span></h2>
+            <h3><span class="lang-en">Pradhan Mantri Fasal Bima Yojana (PMFBY)</span><span class="lang-hi">प्रधानमंत्री फसल बीमा योजना (PMFBY)</span><span class="lang-ml">പ്രധാനമന്ത്രി ഫസൽ ബീമാ യോജന (PMFBY)</span></h3>
+            <p>
+                <span class="lang-en">A government-sponsored crop insurance scheme for financial support in case of crop failure.</span>
+                <span class="lang-hi">फसल खराब होने की स्थिति में वित्तीय सहायता के लिए एक सरकारी फसल बीमा योजना।</span>
+                <span class="lang-ml">വിളനാശം സംഭവിച്ചാൽ സാമ്പത്തിക സഹായം നൽകുന്നതിനുള്ള സർക്കാർ വിള ഇൻഷുറൻസ് പദ്ധതി.</span>
+            </p>
+            <ul>
+                <li><strong><span class="lang-en">Benefits:</span><span class="lang-hi">लाभ:</span><span class="lang-ml">ഗുണങ്ങൾ:</span></strong> <span class="lang-en">Insurance against crop loss.</span><span class="lang-hi">फसल के नुकसान के खिलाफ बीमा।</span><span class="lang-ml">വിളനാശത്തിനെതിരെ ഇൻഷുറൻസ്.</span></li>
+                <li><strong><span class="lang-en">Eligibility:</span><span class="lang-hi">पात्रता:</span><span class="lang-ml">യോഗ്യത:</span></strong> <span class="lang-en">All farmers growing notified crops.</span><span class="lang-hi">अधिसूचित फसलें उगाने वाले सभी किसान।</span><span class="lang-ml">വിജ്ഞാപിത വിളകൾ കൃഷി ചെയ്യുന്ന കർഷകർ.</span></li>
+            </ul>
+            <a href="#" class="action-button">
+                <span class="lang-en">Learn More & Apply</span><span class="lang-hi">अधिक जानें और आवेदन करें</span><span class="lang-ml">കൂടുതലറിയാനും അപേക്ഷിക്കാനും</span>
+            </a>
+        </section>
+
+        <section id="market" class="content-section">
+            <h2><i class="fa-solid fa-arrow-trend-up"></i> <span class="lang-en">Market Trends</span><span class="lang-hi">बाजार के रुझान</span><span class="lang-ml">വിപണി പ്രവണതകൾ</span></h2>
+            <h3><span class="lang-en">Live Mandi Prices: Muzaffarnagar</span><span class="lang-hi">लाइव मंडी भाव: मुजफ्फरनगर</span><span class="lang-ml">ലൈവ് മണ്ടി വില: മുസാഫർനഗർ</span></h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th><span class="lang-en">Crop</span><span class="lang-hi">फसल</span><span class="lang-ml">വിള</span></th>
+                        <th><span class="lang-en">Max Price (/quintal)</span><span class="lang-hi">अधिकतम मूल्य (/क्विंटल)</span><span class="lang-ml">കൂടിയ വില (/ക്വിന്റൽ)</span></th>
+                        <th><span class="lang-en">Trend</span><span class="lang-hi">रुझान</span><span class="lang-ml">പ്രവണത</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="lang-en">Wheat</span><span class="lang-hi">गेहूं</span><span class="lang-ml">ഗോതമ്പ്</span></td>
+                        <td>₹2310</td>
+                        <td><i class="fa-solid fa-arrow-up" style="color: green;"></i></td>
+                    </tr>
+                     <tr>
+                        <td><span class="lang-en">Sugarcane</span><span class="lang-hi">गन्ना</span><span class="lang-ml">കരിമ്പ്</span></td>
+                        <td>₹370</td>
+                        <td><i class="fa-solid fa-arrow-down" style="color: red;"></i></td>
+                    </tr>
+                    <tr>
+                        <td><span class="lang-en">Mustard</span><span class="lang-hi">सरसों</span><span class="lang-ml">കടുക്</span></td>
+                        <td>₹5520</td>
+                        <td><i class="fa-solid fa-arrow-up" style="color: green;"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="farm" class="content-section">
+            <h2><i class="fa-solid fa-tractor"></i> <span class="lang-en">My Farm Profile</span><span class="lang-hi">मेरा फार्म प्रोफाइल</span><span class="lang-ml">എന്റെ ഫാം പ്രൊഫൈൽ</span></h2>
+            <div class="profile-info">
+                 <p><strong><span class="lang-en">Farmer Name</span><span class="lang-hi">किसान का नाम</span><span class="lang-ml">കർഷകന്റെ പേര്</span>:</strong> Anuj</p>
+                 <p><strong><span class="lang-en">Location</span><span class="lang-hi">स्थान</span><span class="lang-ml">സ്ഥലം</span>:</strong> Muzaffarnagar, UP</p>
+                 <p><strong><span class="lang-en">Total Land</span><span class="lang-hi">कुल भूमि</span><span class="lang-ml">ആകെ ഭൂമി</span>:</strong> 5 Acres</p>
+                 <p><strong><span class="lang-en">Primary Crops</span><span class="lang-hi">मुख्य फसलें</span><span class="lang-ml">പ്രധാന വിളകൾ</span>:</strong> <span class="lang-en">Sugarcane, Wheat</span><span class="lang-hi">गन्ना, गेहूं</span><span class="lang-ml">കരിമ്പ്, ഗോതമ്പ്</span></p>
+                 <p><strong><span class="lang-en">Soil Type</span><span class="lang-hi">मिट्टी का प्रकार</span><span class="lang-ml">മണ്ണിന്റെ തരം</span>:</strong> <span class="lang-en">Sandy Loam</span><span class="lang-hi">रेतीली दोमट</span><span class="lang-ml">മണൽ കലർന്ന പശിമരാശി</span></p>
+            </div>
+            <a href="#" class="action-button">
+                <span class="lang-en">Edit Profile</span><span class="lang-hi">प्रोफ़ाइल संपादित करें</span><span class="lang-ml">പ്രൊഫൈൽ എഡിറ്റ് ചെയ്യുക</span>
+            </a>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Krishi Sakhi. <span class="lang-en">All Rights Reserved.</span><span class="lang-hi">सर्वाधिकार सुरक्षित।</span><span class="lang-ml">എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</span></p>
+    </footer>
+
+    <script>
+        // JAVASCRIPT LOGIC
+        document.addEventListener('DOMContentLoaded', () => {
+            const enBtn = document.getElementById('en-btn');
+            const hiBtn = document.getElementById('hi-btn');
+            const mlBtn = document.getElementById('ml-btn');
+
+            const enElements = document.querySelectorAll('.lang-en');
+            const hiElements = document.querySelectorAll('.lang-hi');
+            const mlElements = document.querySelectorAll('.lang-ml');
+            
+            const allButtons = [enBtn, hiBtn, mlBtn];
+
+            function setLanguage(lang) {
+                enElements.forEach(el => el.style.display = 'none');
+                hiElements.forEach(el => el.style.display = 'none');
+                mlElements.forEach(el => el.style.display = 'none');
+                
+                allButtons.forEach(btn => btn.classList.remove('active'));
+
+                let elementsToShow;
+                let buttonToActivate;
+
+                if (lang === 'hi') {
+                    elementsToShow = hiElements;
+                    buttonToActivate = hiBtn;
+                } else if (lang === 'ml') {
+                    elementsToShow = mlElements;
+                    buttonToActivate = mlBtn;
+                } else {
+                    elementsToShow = enElements;
+                    buttonToActivate = enBtn;
+                }
+                
+                elementsToShow.forEach(el => {
+                     if (el.tagName === 'SPAN' && (el.parentElement.tagName === 'H1' || el.parentElement.tagName === 'H2' || el.parentElement.tagName === 'H3' || el.parentElement.tagName === 'STRONG')) {
+                        el.style.display = 'block';
+                    } else {
+                        el.style.display = 'inline';
+                    }
+                });
+
+                buttonToActivate.classList.add('active');
+            }
+            
+            setLanguage('en');
+
+            enBtn.addEventListener('click', () => setLanguage('en'));
+            hiBtn.addEventListener('click', () => setLanguage('hi'));
+            mlBtn.addEventListener('click', () => setLanguage('ml'));
+        });
+    </script>
+
+</body>
+</html>
